@@ -4,7 +4,7 @@ name: Vigia
 # O caminho de GPU e coberto pelos testes parametrizados, que rodam nas duas
 # configuracoes em qualquer maquina que tenha placa NVIDIA.
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   verificar:

@@ -129,10 +129,11 @@ também as versões transitivas instaladas no ambiente conda do projeto.
 
 Em 28/11/2026, o ambiente conda `./.conda` foi instalado em Linux com Python
 3.12.16 e as versões da tabela. O usuário obteve `AMBIENTE OK` em CUDA,
-**21 testes aprovados, 2 pulados em 3,59 s**, e treinou os modelos em `cuda:0`.
+**21 testes aprovados, 2 pulados em 3,59 s** (antes dos testes de dispositivo), e treinou os modelos em `cuda:0`.
 Neste processo de automação, a GPU não é exposta; a mesma suíte passou em
 CPU com `VIGIA_DISPOSITIVO=cpu` em **2,15 s**.
-Os pulos são os artefatos da Aula 5, ausentes nesta branch.
+Os dois pulos ocorreram na Aula 4, antes da inclusão do threat model: são os
+testes dos artefatos da Aula 5.
 
 O treino completo em CPU foi executado duas vezes com 20.000 transações:
 **3,20 s** e **3,15 s**. O manifesto `hashes.json` foi idêntico nas duas
@@ -149,7 +150,11 @@ mesmo `hashes.json` e os mesmos hashes dos três artefatos. Os modelos foram
 salvos em `models/` e passaram na verificação de integridade e no carregamento
 em CPU. O notebook 04 foi
 executado por completo em uma cópia temporária do projeto, em CPU, sem alterar
-os modelos CUDA versionáveis; a conferência final das previsões passou.
+os modelos versionados; a conferência final das previsões passou.
+Em seguida, o notebook 04 foi executado em cópia temporária com
+`VIGIA_DISPOSITIVO=cuda`. O `nbconvert` concluiu a execução e a conferência
+das saídas encontrou `Dispositivo: cuda` e `Previsões idênticas.`:
+`NOTEBOOK GPU OK`.
 
 O teste reduzido da rede usa `peso_fraude=30`: com 2.000 amostras e cinco
 épocas, o peso padrão 10 não produziu nenhuma previsão positiva. O treino
@@ -211,6 +216,7 @@ Validação em 28/11/2026, em Linux com Python 3.12.16 e GPU NVIDIA RTX 5050:
 | `pytest` com `VIGIA_DISPOSITIVO=cpu` na mesma máquina | 24 aprovados, 2 pulados |
 | `pytest` com `VIGIA_DISPOSITIVO=cuda` | 24 aprovados, 2 pulados |
 | `pytest` com a GPU oculta, simulando aluno sem placa | 23 aprovados, 3 pulados |
+| `pytest` nesta branch, com os artefatos da Aula 5 | 26 aprovados com GPU; 25 aprovados e 1 pulado sem placa |
 | `verificar_ambiente.py` nos quatro casos | `AMBIENTE OK` |
 | `treinar.py` em CPU e em GPU | conclui nos dois; hashes iguais entre execuções no mesmo dispositivo |
 
@@ -224,3 +230,32 @@ Os hashes dos modelos versionados, treinados em CPU:
 
 A regressão logística tem o mesmo hash em CPU e em GPU; a rede, não, porque os
 dois caminhos de cálculo somam em ordens diferentes.
+
+## Execução local
+
+Crie e ative o ambiente pela seção "Criando o ambiente: venv ou conda" acima.
+Com ele ativo, a sequência completa do laboratório é a mesma nos dois caminhos:
+
+```bash
+python scripts/verificar_ambiente.py
+pytest
+python scripts/treinar.py
+```
+
+Para executar o laboratório 04 sem alterar os modelos versionados, crie uma cópia
+temporária do código e do notebook. O exemplo força a GPU; troque por
+`VIGIA_DISPOSITIVO=cpu`, ou omita a variável para deixar a escolha automática:
+
+```bash
+laboratorio_tmp=$(mktemp -d)
+mkdir -p "$laboratorio_tmp/notebooks"
+cp -R src "$laboratorio_tmp/src"
+cp notebooks/04_classificador_referencia.ipynb "$laboratorio_tmp/notebooks/"
+VIGIA_DISPOSITIVO=cuda jupyter nbconvert --to notebook --execute \
+  "$laboratorio_tmp/notebooks/04_classificador_referencia.ipynb" \
+  --output "$laboratorio_tmp/04-executado.ipynb"
+echo "$laboratorio_tmp/04-executado.ipynb"
+```
+
+O notebook 04 foi validado integralmente em CPU e em CUDA. A cópia executada
+ficou em `/tmp`, sem alterar os notebooks ou os modelos versionados.
