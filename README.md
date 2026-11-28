@@ -1,0 +1,64 @@
+# Vigia — Aula 1: descrição do sistema
+
+O Vigia é o núcleo de um sistema antifraude **fictício** para fins didáticos. Ele
+recebe uma transação, estima um score de fraude e indica aprovação, revisão ou bloqueio.
+
+## Ponto do curso
+
+Esta branch, `main`, corresponde à Aula 1. Para seguir: `git switch aula-2-atlas`.
+
+## Instalação
+
+O ambiente Python é introduzido na Aula 4, e roda em CPU ou em GPU NVIDIA.
+Você pode usar `venv` ou conda; os dois caminhos estão descritos em
+[docs/ambiente.md](docs/ambiente.md) a partir daquela aula.
+
+Com `venv`, em Linux ou macOS:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+bash scripts/setup.sh
+```
+
+Com conda, em qualquer sistema:
+
+```bash
+conda create -p ./.conda python=3.12
+conda activate ./.conda
+bash scripts/setup.sh
+```
+
+No Windows, ative o ambiente com `.venv\Scripts\Activate.ps1` (ou
+`conda activate .\.conda`) e rode `.\scripts\setup.ps1`.
+
+PyTorch e os demais pacotes são instalados por comandos separados para manter a
+origem de cada pacote explícita.
+
+## Verificação e treino
+
+Na branch `aula-4-ambiente`, rode `python scripts/verificar_ambiente.py` e depois
+`python scripts/treinar.py`.
+
+## Pastas
+
+- `docs/`: arquitetura e, a partir da Aula 4, decisões de ambiente.
+- `atlas/`: mapa de técnicas acrescentado na Aula 2.
+- `owasp/`: riscos acrescentados na Aula 3.
+- `src/`, `scripts/`, `notebooks/`, `models/`, `tests/`: laboratório da Aula 4.
+- `threat-model/`: análise consolidada da Aula 5.
+
+## Mapa das branches
+
+`main` → `aula-2-atlas` → `aula-3-owasp` → `aula-4-ambiente` →
+`aula-5-threat-model`. Cada branch preserva o ponto correspondente do curso.
+
+## Segurança
+
+O material explica ataques a ML sem incluir artefatos maliciosos. A demonstração
+`scripts/demo_pickle.py`, disponível a partir da Aula 4, é inerte e apenas imprime
+uma mensagem.
+
+## Licença
+
+MIT. Consulte [LICENSE](LICENSE).
