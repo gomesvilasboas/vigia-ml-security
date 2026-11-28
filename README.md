@@ -1,20 +1,22 @@
-# Vigia — Aula 3: riscos OWASP ML Top 10
+# Vigia — Aula 4: ambiente e classificador de referência
 
 O Vigia é o núcleo de um sistema antifraude **fictício** para fins didáticos. Ele
 recebe uma transação, estima um score de fraude e indica aprovação, revisão ou bloqueio.
 
 ## Ponto do curso
 
-Esta branch, `aula-3-owasp`, corresponde à Aula 3. Para seguir:
-`git switch aula-4-ambiente`.
+Esta branch, `aula-4-ambiente`, corresponde à Aula 4. Para seguir:
+`git switch aula-5-threat-model`.
 
 ## Instalação
 
-O ambiente Python é introduzido na Aula 4, e roda em CPU ou em GPU NVIDIA.
-Você pode usar `venv` ou conda; os dois caminhos estão descritos em
-[docs/ambiente.md](docs/ambiente.md) a partir daquela aula.
+O laboratório roda em CPU ou em GPU NVIDIA, em Linux, macOS ou Windows. Use
+Python 3.12.
 
-Com `venv`, em Linux ou macOS:
+Escolha **uma** das duas formas de criar o ambiente. As duas levam ao mesmo
+resultado; os scripts de instalação funcionam igual nas duas.
+
+**Com `venv`,** que vem com o próprio Python, em Linux ou macOS:
 
 ```bash
 python3.12 -m venv .venv
@@ -22,7 +24,7 @@ source .venv/bin/activate
 bash scripts/setup.sh
 ```
 
-Com conda, em qualquer sistema:
+**Com conda,** em Linux ou macOS:
 
 ```bash
 conda create -p ./.conda python=3.12
@@ -30,16 +32,45 @@ conda activate ./.conda
 bash scripts/setup.sh
 ```
 
-No Windows, ative o ambiente com `.venv\Scripts\Activate.ps1` (ou
-`conda activate .\.conda`) e rode `.\scripts\setup.ps1`.
+No Windows, troque o comando de ativação e use o script do PowerShell:
 
-PyTorch e os demais pacotes são instalados por comandos separados para manter a
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+.\scripts\setup.ps1
+```
+
+```powershell
+conda create -p .\.conda python=3.12
+conda activate .\.conda
+.\scripts\setup.ps1
+```
+
+Os scripts detectam a placa e escolhem o índice do PyTorch: CPU por padrão e
+CUDA quando há GPU NVIDIA. Para forçar um dos dois, passe `cpu` ou `cuda`
+(`bash scripts/setup.sh cpu`, ou `.\scripts\setup.ps1 -Dispositivo cpu`).
+PyTorch e os demais pacotes são instalados por comandos separados, para manter a
 origem de cada pacote explícita.
+
+O passo a passo completo das duas formas, com ativação, conferência e remoção do
+ambiente, está em [docs/ambiente.md](docs/ambiente.md).
+
+Em tempo de execução, o dispositivo vem da variável `VIGIA_DISPOSITIVO`, com
+`auto` como padrão: GPU quando há uma, CPU caso contrário. `cpu` e `cuda` forçam
+um dos dois. `python scripts/verificar_ambiente.py` mostra qual foi usado.
 
 ## Verificação e treino
 
-Na branch `aula-4-ambiente`, rode `python scripts/verificar_ambiente.py` e depois
-`python scripts/treinar.py`.
+Rode `python scripts/verificar_ambiente.py` e depois `python scripts/treinar.py`.
+O conjunto de dados é gerado localmente e não é versionado.
+
+Os modelos versionados foram treinados em CPU, que é o resultado que qualquer
+máquina reproduz. Treinar em GPU produz a mesma regressão logística e uma rede
+com pesos um pouco diferentes, e portanto outro hash: cada retreino regrava os
+artefatos e o manifesto juntos. O CI roda em Linux e em Windows, sempre em CPU.
+
+Os quatro arquivos em `models/` são versionados para a Aula 5. `hashes.json` é a
+referência de integridade; retreinar regrava os modelos e seus hashes juntos.
 
 ## Pastas
 

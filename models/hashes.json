@@ -1,0 +1,9 @@
+{
+  "gerado_em": "2026-11-28T00:00:00Z",
+  "algoritmo": "sha256",
+  "arquivos": {
+    "vigia_logreg.joblib": "aa10643532f06c112302e896a4c2f696df36c9ac4c1dcc4f90edb39765d7a33f",
+    "vigia_scaler.joblib": "af836d945e8f49f1fb56f3b2800a24186f5f98cb30683c8ce88b4c6a53775741",
+    "vigia_rede.pt": "d0f360c1034e2731fa1002737a39bad7505dd560d628269c9f022bb3a2007b6f"
+  }
+}

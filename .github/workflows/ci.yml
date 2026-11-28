@@ -1,0 +1,62 @@
+name: Vigia
+
+# Os runners hospedados nao tem GPU, entao o CI exercita o caminho de CPU.
+# O caminho de GPU e coberto pelos testes parametrizados, que rodam nas duas
+# configuracoes em qualquer maquina que tenha placa NVIDIA.
+
+on: [push, pull_request]
+
+jobs:
+  verificar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Criar e ativar o ambiente (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          bash scripts/setup.sh cpu
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Criar e ativar o ambiente (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .venv\Scripts\Activate.ps1
+          .\scripts\setup.ps1 -Dispositivo cpu
+          Add-Content $env:GITHUB_PATH "$PWD\.venv\Scripts"
+
+      - name: Descartar o lock gerado na instalacao
+        # pip freeze muda conforme o sistema operacional do runner; o lock
+        # versionado e o da maquina de desenvolvimento e nao e comparado aqui.
+        run: git checkout -- requirements.lock
+
+      - name: Verificar ambiente
+        run: python scripts/verificar_ambiente.py
+
+      - name: Rodar os testes
+        run: pytest
+
+      - name: Verificar notebooks sem saidas
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+
+          for caminho in Path("notebooks").glob("*.ipynb"):
+              notebook = json.loads(caminho.read_text(encoding="utf-8"))
+              for celula in notebook["cells"]:
+                  if celula["cell_type"] == "code":
+                      assert not celula["outputs"], caminho
+                      assert celula["execution_count"] is None, caminho
