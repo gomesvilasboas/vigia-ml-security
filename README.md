@@ -1,11 +1,12 @@
-# Vigia — Aula 1: descrição do sistema
+# Vigia — Aula 2: mapa de ameaças no ATLAS
 
 O Vigia é o núcleo de um sistema antifraude **fictício** para fins didáticos. Ele
 recebe uma transação, estima um score de fraude e indica aprovação, revisão ou bloqueio.
 
 ## Ponto do curso
 
-Esta branch, `main`, corresponde à Aula 1. Para seguir: `git switch aula-2-atlas`.
+Esta branch, `aula-2-atlas`, corresponde à Aula 2. Para seguir:
+`git switch aula-3-owasp`.
 
 ## Instalação
 

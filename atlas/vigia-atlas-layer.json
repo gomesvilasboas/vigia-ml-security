@@ -1,0 +1,116 @@
+{
+  "name": "Vigia — três cenários de ameaça",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.3.2"
+  },
+  "domain": "atlas-atlas",
+  "description": "Mapa de ameaças do sistema antifraude fictício Vigia, do curso Fundamentos de segurança de Machine Learning. Técnicas e mitigações conferidas no ATLAS 2026.11, em 28 de novembro de 2026. Nenhum ataque foi executado: as cadeias são hipóteses didáticas sobre o sistema descrito em docs/arquitetura-vigia.md.",
+  "techniques": [
+    {
+      "techniqueID": "AML.T0047",
+      "tactic": "ai-model-access",
+      "color": "#edae49",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário A; 6. serving do Vigia; O fraudador usa o app, que consulta o modelo a cada transação. Mitigações candidatas: AML.M0024.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0043",
+      "tactic": "ai-attack-adaptation",
+      "color": "#edae49",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário A; 6. serving do Vigia; Ajusta valor, horário e comerciante até a transação passar. Mitigações candidatas: AML.M0015.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0015",
+      "tactic": "impact",
+      "color": "#edae49",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário A; 6. serving do Vigia; A transação fraudulenta é classificada como legítima. Mitigações candidatas: AML.M0003, AML.M0015.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0048.000",
+      "tactic": "impact",
+      "color": "#edae49",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário A; 7. consumo do Vigia; A aprovação indevida vira perda financeira. O ATLAS não mapeia mitigação própria para este dano: ele é evitado impedindo a evasão anterior. Mitigações candidatas: AML.M0003, AML.M0015.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0021",
+      "tactic": "resource-development",
+      "color": "#d1495b",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário B; 1. coleta do Vigia; Contas criadas pelo fraudador para abrir contestações. Mitigações candidatas: AML.M0019.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0020",
+      "tactic": "persistence",
+      "color": "#d1495b",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário B; 3. treinamento do Vigia; As contestações falsas viram rótulos no retreino semanal. Mitigações candidatas: AML.M0007, AML.M0025.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0040",
+      "tactic": "ai-model-access",
+      "color": "#4a90c2",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário C; 6. serving do Vigia; Um parceiro consulta a API externa de score. Mitigações candidatas: AML.M0019, AML.M0024.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0135",
+      "tactic": "collection",
+      "color": "#4a90c2",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário C; 6. serving do Vigia; Os scores devolvidos com três casas decimais são coletados. Mitigações candidatas: AML.M0040.",
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "AML.T0005",
+      "tactic": "ai-attack-adaptation",
+      "color": "#4a90c2",
+      "score": 1,
+      "enabled": true,
+      "comment": "Cenário C; 6. serving do Vigia; Os scores coletados treinam uma cópia do modelo. Mitigações candidatas: AML.M0002, AML.M0004.",
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "A — evasão no serving",
+      "color": "#edae49"
+    },
+    {
+      "label": "B — poisoning pelo ciclo de feedback",
+      "color": "#d1495b"
+    },
+    {
+      "label": "C — extração pela API de parceiros",
+      "color": "#4a90c2"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "hideDisabled": false
+}
