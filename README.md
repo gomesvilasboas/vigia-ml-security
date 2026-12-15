@@ -1,12 +1,12 @@
-# Vigia — Aula 4: ambiente e classificador de referência
+# Vigia — Aula 5: threat model completo
 
 O Vigia é o núcleo de um sistema antifraude **fictício** para fins didáticos. Ele
 recebe uma transação, estima um score de fraude e indica aprovação, revisão ou bloqueio.
 
 ## Ponto do curso
 
-Esta branch, `aula-4-ambiente`, corresponde à Aula 4. Para seguir:
-`git switch aula-5-threat-model`.
+Esta branch, `aula-5-threat-model`, corresponde à Aula 5. Este é o estado final
+do curso. Para voltar ao laboratório: `git switch aula-4-ambiente`.
 
 ## Instalação
 
@@ -58,6 +58,8 @@ ambiente, está em [docs/ambiente.md](docs/ambiente.md).
 Em tempo de execução, o dispositivo vem da variável `VIGIA_DISPOSITIVO`, com
 `auto` como padrão: GPU quando há uma, CPU caso contrário. `cpu` e `cuda` forçam
 um dos dois. `python scripts/verificar_ambiente.py` mostra qual foi usado.
+O comando para executar o notebook 04 em uma cópia temporária, sem alterar os
+modelos versionados, está em [docs/ambiente.md](docs/ambiente.md).
 
 ## Verificação e treino
 
