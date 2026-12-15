@@ -1,0 +1,8 @@
+.conda/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/
+.pytest_cache/
+.DS_Store
