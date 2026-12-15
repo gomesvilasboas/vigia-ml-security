@@ -1,0 +1,10 @@
+# Instalado APENAS a partir do PyPI:
+#   python -m pip install -r requirements.txt
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==1.26.4
+matplotlib==3.9.4
+jupyterlab==4.3.5
+adversarial-robustness-toolbox==1.20.1
+foolbox==3.3.4
+pytest==8.3.4

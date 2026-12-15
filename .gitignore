@@ -1,4 +1,5 @@
 .conda/
+.conda-pkgs/
 .venv/
 __pycache__/
 *.py[cod]

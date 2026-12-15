@@ -1,0 +1,12 @@
+# O PyTorch vem APENAS do indice oficial do projeto, nunca do PyPI.
+# Escolha o indice conforme a maquina; a versao e a mesma nos dois casos.
+#
+#   CPU:   python -m pip install -r requirements-torch.txt \
+#              --index-url https://download.pytorch.org/whl/cpu
+#   CUDA:  python -m pip install -r requirements-torch.txt \
+#              --index-url https://download.pytorch.org/whl/cu134
+#
+# scripts/setup.sh e scripts/setup.ps1 escolhem o indice sozinhos.
+# A versao nao traz o sufixo de build (+cpu ou +cu134) de proposito: assim o
+# mesmo arquivo serve aos dois indices.
+torch==2.15.0
