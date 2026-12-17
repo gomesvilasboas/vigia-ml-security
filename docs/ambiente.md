@@ -329,7 +329,9 @@ subtécnica se chama apenas "Financial Harm".
 **`requirements.lock`.** O lock versionado é o da máquina anterior. Regenerado aqui,
 ele difere em 15 pacotes transitivos — entre eles `nbconvert`, `jupyter_server`,
 `idna` e `platformdirs`, e o `bleach` deixa de aparecer. Nenhuma das nove
-dependências fixadas mudou de versão.
+dependências fixadas mudou de versão. O lock foi regravado nesta máquina em
+16/12, junto com a entrada do `ipywidgets`, e desde então corresponde ao ambiente
+testado aqui.
 
 ## Verificação dos critérios de aceite (14 de dezembro de 2026)
 
@@ -340,7 +342,7 @@ Os itens marcados como pendentes dependem de decisão, não de execução.
 
 | Critério | Situação |
 | --- | --- |
-| As cinco branches existem, cada uma com um commit | Verificado em 14/12: a história foi consolidada em uma linha reta, com um commit por aula e as mensagens da seção 5. Toda correção posterior entra por `git commit --amend` e `git push --force-with-lease`. |
+| As cinco branches existem, cada uma inaugurada pelo commit da seção 5 | Verificado em 14/12: a história foi consolidada em uma linha reta, com um commit por aula e as mensagens da seção 5. A regra de correção mudou na versão 1.3 da especificação, em 16/12: correção posterior entra como commit novo, e a branch seguinte recebe `git merge` da anterior. |
 | Cada branch contém os arquivos previstos, sem arquivo de aula posterior | Verificado por listagem das cinco branches. A divergência sobre as Aulas 2 e 3 foi resolvida em 14/12: as cinco branches ficam, e os `README.md` registram que as branches das aulas teóricas guardam o resultado da análise como material de estudo, não um passo digitado em vídeo. |
 | O `README.md` de cada branch indica a aula e o comando para a próxima | Verificado nas cinco branches, com a cadeia `main` → `aula-2-atlas` → `aula-3-owasp` → `aula-4-ambiente` → `aula-5-threat-model`. |
 
@@ -394,6 +396,25 @@ Os itens marcados como pendentes dependem de decisão, não de execução.
 | --- | --- |
 | Todo arquivo que aparece em vídeo cabe na tela sem rolagem horizontal | Verificado nos `.py` (nenhuma linha acima de 100 caracteres). Markdown e notebooks dependem de revisão com o editor na resolução da gravação. |
 | Nenhum código exibido depende de conhecimento não apresentado | **Pendente.** Revisão editorial, não automatizável. |
+
+## Revalidação em 16 de dezembro de 2026
+
+Depois da gravação da Aula 4, o `ipywidgets` entrou no `requirements.txt` e o
+`requirements.lock` foi regravado. O que foi verificado neste dia, na mesma máquina
+Fedora com RTX 5050 Laptop e CUDA 13.4:
+
+| Verificação | Resultado |
+| --- | --- |
+| `python scripts/verificar_ambiente.py` | `AMBIENTE OK`, e o verificador já cobre o `ipywidgets`, porque lê os arquivos de requisitos em vez de trazer a lista no código. |
+| `requirements.lock` corresponde ao ambiente testado | Regravado com `python -m pip freeze`, como faz o `setup.sh`. O diff tem três linhas somadas, `ipywidgets`, `jupyterlab_widgets` e `widgetsnbextension`, e nenhuma linha alterada. |
+| Conferência do laboratório 4.1 | Dez pacotes pedidos, 144 no lock, `OK` em todos, nenhum `AUSENTE` nem `DIVERGE`. |
+| `TqdmWarning` do primeiro `from vigia import` | Reproduzido antes da mudança em um kernel, com `tqdm/auto.py:21: IProgress not found`; ausente depois, na execução completa do `41_ambiente.ipynb`. |
+| `pytest` com `VIGIA_DISPOSITIVO=cpu` | Passa nas duas branches com código: 30 testes na `aula-4-ambiente`, dois pulados por ausência de GPU no processo, e 40 na `aula-5-threat-model`. |
+| Execução dos notebooks | Os nove executam por completo com `jupyter nbconvert --execute`, e `git status` depois acusa apenas os próprios notebooks, sem regravar `models/`. |
+| Notebooks versionados sem saídas | Verificado nos nove: nenhuma célula de código com `outputs` ou `execution_count`. |
+
+Os artefatos de `models/` não foram regerados neste dia: `test_artefatos.py` confere os
+três arquivos versionados contra o `hashes.json`, e passa.
 
 ## Execução local
 
