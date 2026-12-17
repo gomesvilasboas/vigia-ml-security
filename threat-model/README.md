@@ -38,14 +38,18 @@ responsáveis. Ele é o gabarito aplicado ao Vigia, não um formulário vazio.
 
 ## 6. Mitigações
 
-As três prioridades mais altas da tabela OWASP recebem mitigação, responsável e
-o curso do Nível que as aprofunda.
+As três prioridades mais altas da tabela OWASP recebem mitigação, responsável e a
+família de ataque que as aprofunda, trabalhada em um curso próprio do Nível.
 
-| Risco | Mitigações propostas | ID ATLAS | Responsável | Curso do Nível |
+| Risco | Mitigações propostas | ID ATLAS | Responsável | Família de ataque |
 | --- | --- | --- | --- | --- |
-| ML05 (prioridade 9) | A API externa passa a devolver apenas a faixa de risco (baixo, médio, alto); limite de consultas por parceiro; alerta de volume anômalo. | AML.M0002, AML.M0004, AML.M0024 | Equipe de API | Curso 4: extração e inferência |
-| ML01 (prioridade 6) | Menos peso às features que o fraudador controla; detecção de sondagem (muitas tentativas parecidas); avaliação de robustez do modelo. | AML.M0015, AML.M0003 | Segurança de ML | Curso 3: evasão |
-| ML08 (prioridade 6) | Contestação só vira rótulo depois de análise, ou com peso limitado; limite de contestações por conta; monitorar mudanças na distribuição dos rótulos. | AML.M0007, AML.M0019 | Equipe de dados | Curso 2: poisoning |
+| ML05 (prioridade 9) | A API externa passa a devolver apenas a faixa de risco (baixo, médio, alto); limite de consultas por parceiro; alerta de volume anômalo. | AML.M0002, AML.M0004, AML.M0024 | Equipe de API | Extração e inferência |
+| ML01 (prioridade 6) | Menos peso às features que o fraudador controla; detecção de sondagem (muitas tentativas parecidas); avaliação de robustez do modelo. | AML.M0015, AML.M0003 | Segurança de ML | Evasão |
+| ML08 (prioridade 6) | Contestação só vira rótulo depois de análise, ou com peso limitado; limite de contestações por conta; monitorar mudanças na distribuição dos rótulos. | AML.M0007, AML.M0019 | Equipe de dados | Poisoning |
+
+A ementa do Nível registra que o curso seguinte a este é o de poisoning. A numeração dos
+demais depende da ordem em que a coordenação publicar os cursos, e por isso a coluna nomeia
+a família em vez do número.
 
 A mitigação do ML05 já existe em código: `faixa_de_risco()`, em
 [`src/vigia/decisao.py`](../src/vigia/decisao.py), é a saída reduzida que

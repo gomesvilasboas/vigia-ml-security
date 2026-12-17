@@ -151,7 +151,7 @@ salvos em `models/` e passaram na verificação de integridade e no carregamento
 em CPU. O notebook `45_classificador.ipynb` foi
 executado por completo em uma cópia temporária do projeto, em CPU, sem alterar
 os modelos versionados; a conferência final das previsões passou.
-Em seguida, o notebook 04 foi executado em cópia temporária com
+Em seguida, o notebook `45_classificador.ipynb` foi executado em cópia temporária com
 `VIGIA_DISPOSITIVO=cuda`. O `nbconvert` concluiu a execução e a conferência
 das saídas encontrou `Dispositivo: cuda` e `Previsões idênticas.`:
 `NOTEBOOK GPU OK`.
@@ -396,20 +396,21 @@ pytest
 python scripts/treinar.py
 ```
 
-Para executar o laboratório 04 sem alterar os modelos versionados, crie uma cópia
-temporária do código e do notebook. O exemplo força a GPU; troque por
+Para executar o laboratório do notebook `45_classificador.ipynb` sem alterar os modelos
+versionados, crie uma cópia temporária do código, do notebook e do módulo de figuras
+que ele importa na célula de setup. O exemplo força a GPU; troque por
 `VIGIA_DISPOSITIVO=cpu`, ou omita a variável para deixar a escolha automática:
 
 ```bash
 laboratorio_tmp=$(mktemp -d)
 mkdir -p "$laboratorio_tmp/notebooks"
 cp -R src "$laboratorio_tmp/src"
-cp notebooks/04_classificador_referencia.ipynb "$laboratorio_tmp/notebooks/"
+cp notebooks/45_classificador.ipynb notebooks/figuras.py "$laboratorio_tmp/notebooks/"
 VIGIA_DISPOSITIVO=cuda jupyter nbconvert --to notebook --execute \
-  "$laboratorio_tmp/notebooks/04_classificador_referencia.ipynb" \
-  --output "$laboratorio_tmp/04-executado.ipynb"
-echo "$laboratorio_tmp/04-executado.ipynb"
+  "$laboratorio_tmp/notebooks/45_classificador.ipynb" \
+  --output "$laboratorio_tmp/45-executado.ipynb"
+echo "$laboratorio_tmp/45-executado.ipynb"
 ```
 
-O notebook 04 foi validado integralmente em CPU e em CUDA. A cópia executada
-ficou em `/tmp`, sem alterar os notebooks ou os modelos versionados.
+O notebook `45_classificador.ipynb` foi validado integralmente em CPU e em CUDA. A
+cópia executada ficou em `/tmp`, sem alterar os notebooks ou os modelos versionados.

@@ -58,8 +58,8 @@ ambiente, está em [docs/ambiente.md](docs/ambiente.md).
 Em tempo de execução, o dispositivo vem da variável `VIGIA_DISPOSITIVO`, com
 `auto` como padrão: GPU quando há uma, CPU caso contrário. `cpu` e `cuda` forçam
 um dos dois. `python scripts/verificar_ambiente.py` mostra qual foi usado.
-O comando para executar o notebook 04 em uma cópia temporária, sem alterar os
-modelos versionados, está em [docs/ambiente.md](docs/ambiente.md).
+O comando para executar o notebook `45_classificador.ipynb` em uma cópia temporária,
+sem alterar os modelos versionados, está em [docs/ambiente.md](docs/ambiente.md).
 
 ## Verificação e treino
 
