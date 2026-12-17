@@ -1,6 +1,7 @@
 """Defesas de pos-processamento: o que cada formato de resposta entrega.
 
-Cobre os comportamentos que o video 4.2 mede no notebook 42_art.ipynb.
+Cobre os comportamentos que o video 4.2b mede no notebook
+42b_defesas_resposta.ipynb.
 """
 
 import numpy as np
@@ -38,7 +39,8 @@ def test_class_labels_corrompe_lote_misto():
 
     Em art/defences/postprocessor/class_labels.py a atribuicao marca a coluna
     inteira em vez de uma celula por linha. Se este teste falhar, a biblioteca
-    corrigiu o defeito e o notebook 42_art.ipynb precisa ser revisto.
+    corrigiu o defeito e o notebook 42b_defesas_resposta.ipynb precisa ser
+    revisto.
     """
     assert ClassLabels()(LOTE_MISTO).tolist() == [[1.0, 1.0]] * 3
 
