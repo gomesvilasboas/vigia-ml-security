@@ -147,7 +147,7 @@ No treino CUDA informado pelo usuário, a rede obteve precisão **0,384**,
 recall **0,686** e F1 **0,492**. Dois treinos CUDA sucessivos produziram o
 mesmo `hashes.json` e os mesmos hashes dos três artefatos. Os modelos foram
 salvos em `models/` e passaram na verificação de integridade e no carregamento
-em CPU. O notebook 04 foi
+em CPU. O notebook `45_classificador.ipynb` foi
 executado por completo em uma cópia temporária do projeto, em CPU, sem alterar
 os modelos CUDA versionáveis; a conferência final das previsões passou.
 
