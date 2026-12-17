@@ -116,6 +116,7 @@ Interpreter** e o mesmo ambiente no seletor de kernel dos notebooks.
 | numpy | 1.26.4 | Evita transição de ABI para NumPy 2. |
 | matplotlib | 3.9.4 | Gráficos do notebook. |
 | jupyterlab | 4.3.5 | Execução local dos notebooks. |
+| ipywidgets | 8.1.9 | Barra de progresso do `tqdm` dentro do kernel. |
 | adversarial-robustness-toolbox | 1.20.1 | Integração ART. |
 | foolbox | 3.3.4 | Última versão consultada: março de 2024. |
 | pytest | 8.3.4 | Testes automatizados. |
@@ -124,6 +125,15 @@ Cada pacote acima tem uso no laboratório: PyTorch e scikit-learn são os modelo
 NumPy e pandas são os dados; matplotlib e JupyterLab são o notebook; ART e
 Foolbox são as integrações; pytest é a validação. O `requirements.lock` registra
 também as versões transitivas instaladas no ambiente conda do projeto.
+
+O `ipywidgets` é a única linha que não é usada diretamente por nenhum módulo do
+pacote. Ele entrou em 16 de dezembro de 2026 porque a ART importa `tqdm.auto`,
+e esse módulo detecta que está em um kernel Jupyter e procura o widget de barra
+de progresso. Sem o `ipywidgets`, o primeiro `from vigia import` de cada
+notebook imprime um `TqdmWarning` pedindo para atualizar o Jupyter, o que no
+vídeo parece um erro de instalação logo depois de a aula afirmar que o ambiente
+está conferido. Com ele, o aviso não aparece. A alternativa seria silenciar o
+aviso em código, o que esconderia um sintoma em vez de resolver a causa.
 
 ## Registro de validação
 
