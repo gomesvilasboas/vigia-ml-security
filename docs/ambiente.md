@@ -323,4 +323,25 @@ subtécnica se chama apenas "Financial Harm".
 **`requirements.lock`.** O lock versionado é o da máquina anterior. Regenerado aqui,
 ele difere em 15 pacotes transitivos — entre eles `nbconvert`, `jupyter_server`,
 `idna` e `platformdirs`, e o `bleach` deixa de aparecer. Nenhuma das nove
-dependências fixadas mudou de versão.
+dependências fixadas mudou de versão. O lock foi regravado nesta máquina em
+16/12, junto com a entrada do `ipywidgets`, e desde então corresponde ao ambiente
+testado aqui.
+
+## Revalidação em 16 de dezembro de 2026
+
+Depois da gravação da Aula 4, o `ipywidgets` entrou no `requirements.txt` e o
+`requirements.lock` foi regravado. O que foi verificado neste dia, na mesma máquina
+Fedora com RTX 5050 Laptop e CUDA 13.4:
+
+| Verificação | Resultado |
+| --- | --- |
+| `python scripts/verificar_ambiente.py` | `AMBIENTE OK`, e o verificador já cobre o `ipywidgets`, porque lê os arquivos de requisitos em vez de trazer a lista no código. |
+| `requirements.lock` corresponde ao ambiente testado | Regravado com `python -m pip freeze`, como faz o `setup.sh`. O diff tem três linhas somadas, `ipywidgets`, `jupyterlab_widgets` e `widgetsnbextension`, e nenhuma linha alterada. |
+| Conferência do laboratório 4.1 | Dez pacotes pedidos, 144 no lock, `OK` em todos, nenhum `AUSENTE` nem `DIVERGE`. |
+| `TqdmWarning` do primeiro `from vigia import` | Reproduzido antes da mudança em um kernel, com `tqdm/auto.py:21: IProgress not found`; ausente depois, na execução completa do `41_ambiente.ipynb`. |
+| `pytest` com `VIGIA_DISPOSITIVO=cpu` | Passa inteiro: 30 testes, dois pulados por ausência de GPU no processo. |
+| Execução dos notebooks | Os cinco da Aula 4 executam por completo com `jupyter nbconvert --execute`, e `git status` depois acusa apenas os próprios notebooks, sem regravar `models/`. |
+| Notebooks versionados sem saídas | Verificado nos cinco: nenhuma célula de código com `outputs` ou `execution_count`. |
+
+Os artefatos de `models/` não foram regerados neste dia: `test_artefatos.py` confere os
+três arquivos versionados contra o `hashes.json`, e passa.
