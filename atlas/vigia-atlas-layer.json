@@ -1,8 +1,8 @@
 {
   "name": "Vigia — três cenários de ameaça",
   "versions": {
-    "layer": "4.5",
-    "navigator": "5.3.2"
+    "layer": "4.3",
+    "navigator": "4.7.1"
   },
   "domain": "atlas-atlas",
   "description": "Mapa de ameaças do sistema antifraude fictício Vigia, do curso Fundamentos de segurança de Machine Learning. Técnicas e mitigações conferidas no ATLAS 2026.11, em 28 de novembro de 2026. Nenhum ataque foi executado: as cadeias são hipóteses didáticas sobre o sistema descrito em docs/arquitetura-vigia.md.",
